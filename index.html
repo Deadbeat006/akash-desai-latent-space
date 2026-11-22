@@ -67,6 +67,13 @@ html.cur-on #cur{display:block}
 .who:hover .nm{letter-spacing:-.01em}
 @media (prefers-reduced-motion:reduce){.who .mono em{animation:none}}
 .hud-top nav{display:flex;gap:30px}
+.mode{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;padding:4px;background:rgba(16,17,20,.62);border:1px solid rgba(255,255,255,.16);border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);text-shadow:none}
+.mode button{position:relative;z-index:1;font:650 13px Archivo,sans-serif;letter-spacing:.01em;color:#c9c7c0;background:none;border:0;padding:8px 18px;border-radius:999px;transition:color .3s}
+.mode button:hover{color:#fff}
+.mode button.on{color:#101113}
+.mode .ind{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--marker);transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),background .45s,opacity .3s}
+.mode.ai .ind{background:linear-gradient(90deg,#b9adff,#7fd8ff)}
+.mode.none .ind{opacity:0}.mode.none button{color:#c9c7c0}
 .hud-top nav a{text-decoration:none;opacity:.75}
 .hud-top nav a:hover,.hud-top nav a.on{opacity:1}
 
@@ -233,6 +240,7 @@ section{position:relative;padding:clamp(130px,15vw,240px) var(--g) 0}
   .hud-top .who .nm{display:none}.who .wm{justify-content:center}.who .tc{margin-top:0}
   .ls-btn{font-size:0;gap:0;width:30px;height:30px;justify-content:center}.ls-btn i{width:15px;height:15px;filter:drop-shadow(0 0 6px #9d8cff)}.ls-btn::after{display:none}
   .hud-top .who{gap:8px}.hud-top nav a{white-space:nowrap}
+  .mode{top:auto;bottom:-34px;transform:translateX(-50%)}.mode button{font-size:12px;padding:7px 15px}
   .who .mono{width:38px;height:38px}
   .hud-top nav{gap:12px;font-size:12px}
   .sec-head{flex-direction:column;align-items:flex-start}
@@ -282,6 +290,7 @@ section{position:relative;padding:clamp(130px,15vw,240px) var(--g) 0}
     <div class="wm"><a class="nm" href="#hero" data-cursor="none" tabindex="-1" aria-hidden="true"><span>Akash</span> <span>Desai</span></a>
       <span class="tc"><button class="ls-btn" id="lsBtn" type="button" data-cursor="Enter latent space"><i aria-hidden="true"></i>Latent space</button></span></div>
   </div>
+  <div class="mode" id="mode" role="group" aria-label="Jump to a kind of work"><span class="ind" aria-hidden="true"></span><button type="button" data-to="tracking" data-cursor="">Matchmove</button><button type="button" data-to="films" data-cursor="">AI</button></div>
   <nav aria-label="Sections">
     <a href="#tracking" data-cursor>Tracking</a><a href="#films" data-cursor>AI films</a><a href="#stills" data-cursor>Stills</a><a href="#experience" data-cursor>Experience</a><a href="#contact" data-cursor>Contact</a>
   </nav>
@@ -937,6 +946,14 @@ addEventListener("keydown",e=>{if(!ovMode)return;if(e.key==="Escape")ovClose();i
    ========================================================= */
 (function(){
   const tr=$("#pTrack"),head=$("#pHead"),fr=$("#pFr");const TOTAL=1440;
+  // Matchmove | AI switch: jumps to the start of each body of work and follows the scroll
+  const mode=$("#mode"),mb=[...mode.querySelectorAll("button")],ind=mode.querySelector(".ind");
+  function setMode(sec){const k=sec==="films"||sec==="stills"?1:sec==="experience"||sec==="contact"?-1:0;
+    mode.classList.toggle("ai",k===1);mode.classList.toggle("none",k<0);
+    mb.forEach((b,i)=>{b.classList.toggle("on",i===k);b.setAttribute("aria-pressed",i===k)});
+    const b=mb[Math.max(0,k)];ind.style.width=b.offsetWidth+"px";ind.style.transform=`translateX(${b.offsetLeft-4}px)`}
+  mb.forEach(b=>b.onclick=()=>{const id=b.dataset.to;track("mode-"+(id==="films"?"ai":"matchmove"),"Switched to "+b.textContent);
+    document.getElementById(id).scrollIntoView({behavior:RM?"auto":"smooth"})});
   const marks=[["hero","Live track"],["tracking","Tracking"],["films","AI films"],["stills","Stills"],["experience","Experience"],["contact","Contact"]];
   const max=()=>document.documentElement.scrollHeight-innerHeight;
   function place(){$$(".ptl .mk").forEach(m=>m.remove());
@@ -945,7 +962,7 @@ addEventListener("keydown",e=>{if(!ovMode)return;if(e.key==="Escape")ovClose();i
       if(innerWidth<900)a.innerHTML="";tr.appendChild(a)})}
   function upd(){const p=clamp(scrollY/max(),0,1);head.style.left=(p*100)+"%";fr.textContent=1001+Math.round(p*(TOTAL-1));
     let on=null;marks.forEach(([id])=>{const s=document.getElementById(id);if(s.offsetTop-innerHeight*.4<=scrollY)on=id});
-    $$(".hud-top nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+on))}
+    $$(".hud-top nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+on));setMode(on)}
   let sc=false;
   const to=x=>{const r=tr.getBoundingClientRect();scrollTo({top:clamp((x-r.left)/r.width,0,1)*max(),behavior:"auto"})};
   tr.addEventListener("pointerdown",e=>{if(e.target.closest(".mk"))return;sc=true;document.documentElement.style.scrollBehavior="auto";to(e.clientX);tr.setPointerCapture(e.pointerId)});
