@@ -801,6 +801,7 @@ const REELS=[
    3. FILM STRIP: filter, drag, snap, centre plays
    ========================================================= */
 const FILMS=[
+  {id:"first-contact",title:"First Contact",sub:"Fighter pilots take on a mothership over a coastal city",w:1280,h:576,t:132,c:"Short films"},
   {id:"genai-showreel",title:"Generative AI Showreel",sub:"Selected AI shots and sequences",w:1280,h:956,t:134,c:"Showreel"},
   {id:"the-last-hunt",title:"The Last Hunt",sub:"A hunter, a wolf and a mountain",w:1280,h:956,t:85,c:"Short films"},
   {id:"formula-one",title:"Formula One",sub:"Race-day sequence starring me",w:1280,h:720,t:28,c:"Short films"},
@@ -814,7 +815,7 @@ const FILMS=[
   {id:"last-one-standing",title:"The Rescue",sub:"A collapsing city and one cat",w:1112,h:834,t:15,c:"Short films"},
 ];
 const fmtT=t=>t>=60?Math.floor(t/60)+" min "+String(Math.round(t%60)).padStart(2,"0")+" s":t+" s";
-const ratio=(w,h)=>{const r=w/h;return Math.abs(r-16/9)<.02?"16:9":Math.abs(r-4/3)<.03?"4:3":Math.abs(r-9/16)<.02?"9:16":r.toFixed(2)};
+const ratio=(w,h)=>{const r=w/h;return Math.abs(r-16/9)<.02?"16:9":Math.abs(r-4/3)<.03?"4:3":Math.abs(r-9/16)<.02?"9:16":r.toFixed(2)+":1"};
 let FVIEW=FILMS.slice();
 (function(){
   const strip=$("#strip"),chips=$("#fchips");let active=-1,cards=[];
