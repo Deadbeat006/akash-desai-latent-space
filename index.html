@@ -290,9 +290,9 @@ section{position:relative;padding:clamp(130px,15vw,240px) var(--g) 0}
     <div class="wm"><a class="nm" href="#hero" data-cursor="none" tabindex="-1" aria-hidden="true"><span>Akash</span> <span>Desai</span></a>
       <span class="tc"><button class="ls-btn" id="lsBtn" type="button" data-cursor="Enter latent space"><i aria-hidden="true"></i>Latent space</button></span></div>
   </div>
-  <div class="mode" id="mode" role="group" aria-label="Jump to a kind of work"><span class="ind" aria-hidden="true"></span><button type="button" data-to="tracking" data-cursor="">Matchmove</button><button type="button" data-to="films" data-cursor="">AI</button></div>
+  <div class="mode" id="mode" role="group" aria-label="Jump to a kind of work"><span class="ind" aria-hidden="true"></span><button type="button" data-to="films" data-cursor="">AI</button><button type="button" data-to="tracking" data-cursor="">Matchmove</button></div>
   <nav aria-label="Sections">
-    <a href="#tracking" data-cursor>Tracking</a><a href="#films" data-cursor>AI films</a><a href="#stills" data-cursor>Stills</a><a href="#experience" data-cursor>Experience</a><a href="#contact" data-cursor>Contact</a>
+    <a href="#films" data-cursor>AI films</a><a href="#stills" data-cursor>Stills</a><a href="#tracking" data-cursor>Tracking</a><a href="#experience" data-cursor>Experience</a><a href="#contact" data-cursor>Contact</a>
   </nav>
 </header>
 
@@ -328,14 +328,6 @@ section{position:relative;padding:clamp(130px,15vw,240px) var(--g) 0}
   </div>
 </section>
 
-<section id="tracking" aria-labelledby="h-trk">
-  <div class="sec-head"><h2 id="h-trk">Camera Tracking and RotoAnimation</h2><p>Feature film camera and body tracking for Hellboy, The Walking Dead, Lost in Space, Here and Now and more.</p></div>
-  <div class="reels" id="reels"></div>
-  <div class="shots" id="shots"></div>
-</section>
-
-
-
 <section id="films" aria-labelledby="h-films">
   <div class="sec-head"><h2 id="h-films" class="xw">AI films</h2><p>Short films, spec ads and recasts I generate and cut. Drag the strip. The centre clip plays; click it to watch with sound.</p></div>
   <div class="chips" id="fchips" role="group" aria-label="Filter films" style="padding:0 var(--g)"></div>
@@ -351,6 +343,12 @@ section{position:relative;padding:clamp(130px,15vw,240px) var(--g) 0}
   <div class="sec-head"><h2 id="h-stills" class="xw">Midjourney<br>stills</h2><p>A moodboard with no edges. Drag in any direction, filter by series, click a frame to open it.</p></div>
   <div class="chips" id="chips" role="group" aria-label="Filter by series"></div>
   <div class="wall" id="wall" data-cursor="Drag"><span class="wall-hint" id="wallHint">Drag to explore</span></div>
+</section>
+
+<section id="tracking" aria-labelledby="h-trk">
+  <div class="sec-head"><h2 id="h-trk">Camera Tracking and RotoAnimation</h2><p>Feature film camera and body tracking for Hellboy, The Walking Dead, Lost in Space, Here and Now and more.</p></div>
+  <div class="reels" id="reels"></div>
+  <div class="shots" id="shots"></div>
 </section>
 
 <section id="experience" aria-labelledby="h-xp">
@@ -948,13 +946,13 @@ addEventListener("keydown",e=>{if(!ovMode)return;if(e.key==="Escape")ovClose();i
   const tr=$("#pTrack"),head=$("#pHead"),fr=$("#pFr");const TOTAL=1440;
   // Matchmove | AI switch: jumps to the start of each body of work and follows the scroll
   const mode=$("#mode"),mb=[...mode.querySelectorAll("button")],ind=mode.querySelector(".ind");
-  function setMode(sec){const k=sec==="films"||sec==="stills"?1:sec==="experience"||sec==="contact"?-1:0;
-    mode.classList.toggle("ai",k===1);mode.classList.toggle("none",k<0);
+  function setMode(sec){const k=sec==="tracking"?1:sec==="experience"||sec==="contact"?-1:0;
+    mode.classList.toggle("ai",k===0);mode.classList.toggle("none",k<0);
     mb.forEach((b,i)=>{b.classList.toggle("on",i===k);b.setAttribute("aria-pressed",i===k)});
     const b=mb[Math.max(0,k)];ind.style.width=b.offsetWidth+"px";ind.style.transform=`translateX(${b.offsetLeft-4}px)`}
   mb.forEach(b=>b.onclick=()=>{const id=b.dataset.to;track("mode-"+(id==="films"?"ai":"matchmove"),"Switched to "+b.textContent);
     document.getElementById(id).scrollIntoView({behavior:RM?"auto":"smooth"})});
-  const marks=[["hero","Live track"],["tracking","Tracking"],["films","AI films"],["stills","Stills"],["experience","Experience"],["contact","Contact"]];
+  const marks=[["hero","Live track"],["films","AI films"],["stills","Stills"],["tracking","Tracking"],["experience","Experience"],["contact","Contact"]];
   const max=()=>document.documentElement.scrollHeight-innerHeight;
   function place(){$$(".ptl .mk").forEach(m=>m.remove());
     marks.forEach(([id,l])=>{const s=document.getElementById(id),p=clamp(s.offsetTop/max(),0,1);
@@ -1036,10 +1034,10 @@ function openFilmId(id){let i=FVIEW.findIndex(f=>f.id===id);if(i<0){const all=$$
     const sec=(key,label,list,gap)=>{SECS.push({key,label,z0:z});
       objs.push({kind:"title",z,x:0,y:0,label,n:String(SECS.length).padStart(2,"0"),count:list.length});
       z+=900;list.forEach((o,i)=>{const [x,y]=heli(i,SECS.length*1.3);Object.assign(o,{z,x,y,ph:sr()*7,rot:(sr()-.5)*.06});objs.push(o);z+=gap});z+=700};
-    sec("tracking","Camera Tracking and RotoAnimation",[...REELS.map((R,i)=>({kind:"img",src:R.poster,w:i?480:600,ar:9/16,t:R.title,u:R.sub,act:()=>openReel(i)})),
-      ...SHOTS.map((s,i)=>({kind:"img",src:`media/poster/${s.id}.jpg`,w:400,ar:9/16,t:s.title,u:`${s.film}. ${s.work}`,act:()=>openTrack(i)}))],560);
     sec("films","AI films",FILMS.map(f=>({kind:"img",src:`media/poster/${f.id}.jpg`,w:f.h>f.w?260:420,ar:f.h/f.w,t:f.title,u:f.sub,act:()=>openFilmId(f.id)})),520);
     sec("stills","Stills",FLAT.map((s,i)=>({kind:"img",src:`media/stills/${s.id}-sm.webp`,w:s.h>=s.w?330:420,ar:s.h/s.w,t:s.title,u:s.s,act:()=>openStill(i)})),440);
+    sec("tracking","Camera Tracking and RotoAnimation",[...REELS.map((R,i)=>({kind:"img",src:R.poster,w:i?480:600,ar:9/16,t:R.title,u:R.sub,act:()=>openReel(i)})),
+      ...SHOTS.map((s,i)=>({kind:"img",src:`media/poster/${s.id}.jpg`,w:400,ar:9/16,t:s.title,u:`${s.film}. ${s.work}`,act:()=>openTrack(i)}))],560);
     const XPD=[["Eyeline Studios","Visual pioneering artist, concept artist","Jan 2026 to now","Scripts and raw ideas into visual narratives; creature motion studies and photoreal shot design with generative tools."],
       ["Scanline VFX","Matchmove lead","Oct 2022 to Dec 2025","Led a team on camera and roto-animation work, bids with the supervisor, mentoring junior artists."],
       ["DNEG","Senior matchmove and body tracking artist","Oct 2021 to Oct 2022","Body tracking on Aquaman and the Lost Kingdom, Dune and The Matrix Resurrections. Acting lead on The Flash."],
