@@ -82,6 +82,9 @@ html.cur-on #cur{display:block}
 #hero video{position:absolute;left:0;top:0;width:160px;height:120px;opacity:.01;pointer-events:none;z-index:-1}
 #hero #plateCv{filter:saturate(.85) brightness(.82);background:#000 url(media/poster/hero-plate.jpg) center/cover}
 #hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.kicker{padding:0 var(--g);margin:0 0 18px;font-size:13px;color:var(--dim);letter-spacing:.01em}.kicker b{color:var(--paper);font-weight:650}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#hero .kick{font-size:11px;font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:var(--marker);margin-bottom:8px}
 #hero .shade{position:absolute;inset:0;background:linear-gradient(rgba(10,11,12,.45),transparent 30%,transparent 62%,rgba(10,11,12,.8));pointer-events:none}
 .insert{position:absolute;left:0;top:0;opacity:0;user-select:none;-webkit-user-select:none;cursor:grab;transform-origin:50% 50%;padding:16px 20px 15px;min-width:200px;background:rgba(18,19,21,.42);backdrop-filter:blur(3px);will-change:transform;touch-action:none;transition:opacity .3s}
 .insert::before,.insert::after,.insert i::before,.insert i::after{content:"";position:absolute;width:10px;height:10px;border:solid var(--marker)}
@@ -286,8 +289,8 @@ section{position:relative;padding:clamp(130px,15vw,240px) var(--g) 0}
 
 <header class="hud-top">
   <div class="who">
-    <a class="mono" href="#hero" data-cursor="none" aria-label="Akash Desai, back to top"><i></i><i></i><i></i><i></i><b>AD</b><em></em></a>
-    <div class="wm"><a class="nm" href="#hero" data-cursor="none" tabindex="-1" aria-hidden="true"><span>Akash</span> <span>Desai</span></a>
+    <a class="mono" href="#films" data-cursor="none" aria-label="Akash Desai, back to top"><i></i><i></i><i></i><i></i><b>AD</b><em></em></a>
+    <div class="wm"><a class="nm" href="#films" data-cursor="none" tabindex="-1" aria-hidden="true"><span>Akash</span> <span>Desai</span></a>
       <span class="tc"><button class="ls-btn" id="lsBtn" type="button" data-cursor="Enter latent space"><i aria-hidden="true"></i>Latent space</button></span></div>
   </div>
   <div class="mode" id="mode" role="group" aria-label="Jump to a kind of work"><span class="ind" aria-hidden="true"></span><button type="button" data-to="films" data-cursor="">AI</button><button type="button" data-to="tracking" data-cursor="">Matchmove</button></div>
@@ -296,39 +299,8 @@ section{position:relative;padding:clamp(130px,15vw,240px) var(--g) 0}
   </nav>
 </header>
 
-<section id="hero" aria-label="Akash Desai, live camera tracking demo">
-  <video id="plate" muted playsinline preload="auto" aria-hidden="true"></video>
-  <canvas id="plateCv" aria-hidden="true"></canvas>
-  <canvas id="trk" aria-hidden="true"></canvas>
-  <div class="shade"></div>
-  <div class="insert" id="insert" data-cursor="Drag to re-pin"><i></i>
-    <h1 class="nm">Akash Desai</h1>
-    <div class="rl">Concept artist, Eyeline Studios. Matchmove since 2017.</div>
-    <div class="lk" id="insLock">Looking for tracks here</div>
-  </div>
-  <span class="hero-loading" id="heroLoad">Loading shot</span>
-  <div class="hero-foot">
-    <div class="intro">
-      <p>AI-generated shots, tracked live in your browser. My name is pinned into each plate the way I would pin CG into a shot.</p>
-      <p class="how" id="how">Pick a shot, then click the plate to drop a tracker or a CG cube; it sticks to the surface under it. Drag a cube to move it, drag its corner or scroll to scale, double-click to delete. The jump carries a frame-by-frame body track, the warrior a face track, and the night street a wireframe on each car.</p>
-    </div>
-    <div class="tracker-ui">
-      <div class="shotsel-wrap"><span class="shotname"><b id="shotT">Rooftop jump</b> <span id="shotS"></span></span><div class="shotsel" id="shotRow" role="tablist" aria-label="Choose a shot"></div></div>
-      <div class="readout">Frame <b id="tFr">1001</b> &nbsp; Live tracks <b id="tN">0</b> &nbsp; Pinned <b id="tP">1</b></div>
-      <div class="tbtns" role="group" aria-label="Click places">
-        <button class="tbtn tool" data-tool="tracker" aria-pressed="true" type="button" data-cursor>Tracker</button>
-        <button class="tbtn tool" data-tool="cube" aria-pressed="false" type="button" data-cursor>CG cube</button>
-      </div>
-      <div class="tbtns">
-        <button class="tbtn tg" id="tBody" type="button" aria-pressed="true" data-cursor>Body track</button>
-        <button class="tbtn tg" id="tShow" type="button" aria-pressed="true" data-cursor>Tracks</button>
-        <button class="tbtn" id="tClear" type="button" data-cursor>Clear</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="films" aria-labelledby="h-films">
+<section id="films" aria-labelledby="h-films"><h1 class="vh">Akash Desai, concept artist and matchmove artist</h1>
+  <p class="kicker"><b>Akash Desai</b> &nbsp;·&nbsp; Concept artist, Eyeline Studios &nbsp;·&nbsp; AI films, stills and matchmove since 2017</p>
   <div class="sec-head"><h2 id="h-films" class="xw">AI films</h2><p>Short films, spec ads and recasts I generate and cut. Drag the strip. The centre clip plays; click it to watch with sound.</p></div>
   <div class="chips" id="fchips" role="group" aria-label="Filter films" style="padding:0 var(--g)"></div>
   <div class="strip" id="strip" data-cursor="Drag"></div>
@@ -349,6 +321,39 @@ section{position:relative;padding:clamp(130px,15vw,240px) var(--g) 0}
   <div class="sec-head"><h2 id="h-trk">Camera Tracking and RotoAnimation</h2><p>Feature film camera and body tracking for Hellboy, The Walking Dead, Lost in Space, Here and Now and more.</p></div>
   <div class="reels" id="reels"></div>
   <div class="shots" id="shots"></div>
+</section>
+
+<section id="hero" aria-label="Akash Desai, live camera tracking demo">
+  <video id="plate" muted playsinline preload="auto" aria-hidden="true"></video>
+  <canvas id="plateCv" aria-hidden="true"></canvas>
+  <canvas id="trk" aria-hidden="true"></canvas>
+  <div class="shade"></div>
+  <div class="insert" id="insert" data-cursor="Drag to re-pin"><i></i>
+    <div class="nm">Akash Desai</div>
+    <div class="rl">Concept artist, Eyeline Studios. Matchmove since 2017.</div>
+    <div class="lk" id="insLock">Looking for tracks here</div>
+  </div>
+  <span class="hero-loading" id="heroLoad">Loading shot</span>
+  <div class="hero-foot">
+    <div class="intro">
+      <p class="kick">Live tracking demo</p>
+      <p>AI-generated shots, tracked live in your browser. My name is pinned into each plate the way I would pin CG into a shot.</p>
+      <p class="how" id="how">Pick a shot, then click the plate to drop a tracker or a CG cube; it sticks to the surface under it. Drag a cube to move it, drag its corner or scroll to scale, double-click to delete. The jump carries a frame-by-frame body track, the warrior a face track, and the night street a wireframe on each car.</p>
+    </div>
+    <div class="tracker-ui">
+      <div class="shotsel-wrap"><span class="shotname"><b id="shotT">Rooftop jump</b> <span id="shotS"></span></span><div class="shotsel" id="shotRow" role="tablist" aria-label="Choose a shot"></div></div>
+      <div class="readout">Frame <b id="tFr">1001</b> &nbsp; Live tracks <b id="tN">0</b> &nbsp; Pinned <b id="tP">1</b></div>
+      <div class="tbtns" role="group" aria-label="Click places">
+        <button class="tbtn tool" data-tool="tracker" aria-pressed="true" type="button" data-cursor>Tracker</button>
+        <button class="tbtn tool" data-tool="cube" aria-pressed="false" type="button" data-cursor>CG cube</button>
+      </div>
+      <div class="tbtns">
+        <button class="tbtn tg" id="tBody" type="button" aria-pressed="true" data-cursor>Body track</button>
+        <button class="tbtn tg" id="tShow" type="button" aria-pressed="true" data-cursor>Tracks</button>
+        <button class="tbtn" id="tClear" type="button" data-cursor>Clear</button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section id="experience" aria-labelledby="h-xp">
@@ -730,7 +735,7 @@ addEventListener("pointermove",e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.nx=
     loop();
   }
   addEventListener("keydown",e=>{if(!visible||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key==="]")loadClip((cur+1)%CLIPS.length);if(e.key==="[")loadClip((cur-1+CLIPS.length)%CLIPS.length)});
-  loadClip(0);
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();loadClip(0)}},{rootMargin:"900px 0px"}).observe(hero);
   new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&inited)loop()}).observe(hero);
   addEventListener("resize",size);size();requestAnimationFrame(draw);
 })();
@@ -947,13 +952,13 @@ addEventListener("keydown",e=>{if(!ovMode)return;if(e.key==="Escape")ovClose();i
   const tr=$("#pTrack"),head=$("#pHead"),fr=$("#pFr");const TOTAL=1440;
   // Matchmove | AI switch: jumps to the start of each body of work and follows the scroll
   const mode=$("#mode"),mb=[...mode.querySelectorAll("button")],ind=mode.querySelector(".ind");
-  function setMode(sec){const k=sec==="tracking"?1:sec==="experience"||sec==="contact"?-1:0;
+  function setMode(sec){const k=sec==="tracking"||sec==="hero"?1:sec==="experience"||sec==="contact"?-1:0;
     mode.classList.toggle("ai",k===0);mode.classList.toggle("none",k<0);
     mb.forEach((b,i)=>{b.classList.toggle("on",i===k);b.setAttribute("aria-pressed",i===k)});
     const b=mb[Math.max(0,k)];ind.style.width=b.offsetWidth+"px";ind.style.transform=`translateX(${b.offsetLeft-4}px)`}
   mb.forEach(b=>b.onclick=()=>{const id=b.dataset.to;track("mode-"+(id==="films"?"ai":"matchmove"),"Switched to "+b.textContent);
     document.getElementById(id).scrollIntoView({behavior:RM?"auto":"smooth"})});
-  const marks=[["hero","Live track"],["films","AI films"],["stills","Stills"],["tracking","Tracking"],["experience","Experience"],["contact","Contact"]];
+  const marks=[["films","AI films"],["stills","Stills"],["tracking","Tracking"],["hero","Live track"],["experience","Experience"],["contact","Contact"]];
   const max=()=>document.documentElement.scrollHeight-innerHeight;
   function place(){$$(".ptl .mk").forEach(m=>m.remove());
     marks.forEach(([id,l])=>{const s=document.getElementById(id),p=clamp(s.offsetTop/max(),0,1);
@@ -1158,7 +1163,7 @@ function openFilmId(id){let i=FVIEW.findIndex(f=>f.id===id);if(i<0){const all=$$
     camZ=RM?0:-2600;tgtZ=0;last=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);$("#spX").focus({preventScroll:true});
     history.replaceState(null,"","#latent-space")}
   function close(){if(!open)return;open=false;space.classList.remove("vis");window.curLock=null;
-    setTimeout(()=>{if(!open){space.classList.remove("open");cancelAnimationFrame(raf)}},700);document.body.style.overflow="";history.replaceState(null,"","#hero");$("#lsBtn").focus({preventScroll:true})}
+    setTimeout(()=>{if(!open){space.classList.remove("open");cancelAnimationFrame(raf)}},700);document.body.style.overflow="";history.replaceState(null,"",location.pathname);$("#lsBtn").focus({preventScroll:true})}
   $("#lsBtn").onclick=go;$("#spX").onclick=close;
   if(location.hash==="#latent-space")addEventListener("load",go);
 })();
